@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%B3%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Beyond the Branches: a gentle space to check in, reflect and understand where your emotions come from.">
+<title>Beyond the Branches</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe4;--card:#fffaf0;--ink:#2b3a2e;--mute:#6d7a6c;--accent:#4f7a4a;--accent2:#c98b4b;--line:#e0d8c4;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#18201a;--card:#222c24;--ink:#ece6d6;--mute:#9aa797;--accent:#8fc080;--accent2:#e0a866;--line:#34413a;--on:#16200f}}
+:root[data-theme="dark"]{--bg:#18201a;--card:#222c24;--ink:#ece6d6;--mute:#9aa797;--accent:#8fc080;--accent2:#e0a866;--line:#34413a;--on:#16200f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:0 0 .4em}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav button{flex:none;border:0;background:none;color:var(--mute);font:500 14px Inter,sans-serif;padding:8px 14px;border-radius:99px;cursor:pointer}
+nav button.on{background:var(--accent);color:var(--on)}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+section{display:none}section.on{display:block}
+.sub{color:var(--mute);margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+label{display:block;font-weight:500;margin:14px 0 6px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:90px;resize:vertical}
+input[type=range]{accent-color:var(--accent);padding:0}
+.btn{margin-top:16px;border:0;background:var(--accent);color:var(--on);font:500 15px Inter,sans-serif;padding:11px 22px;border-radius:99px;cursor:pointer}
+.btn.ghost{background:none;color:var(--mute);border:1px solid var(--line)}
+.hero{text-align:center;padding:16px 0 30px}
+.hero small{letter-spacing:.3em;color:var(--accent2);font-weight:500}
+.hero h1{font-size:clamp(30px,7vw,48px);margin:.5em 0}
+.hero p{color:var(--mute);font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;border-radius:99px;cursor:pointer;font:inherit;font-size:14px}
+.chips button.on{background:var(--accent2);color:var(--on);border-color:var(--accent2)}
+.fams{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.fams button{flex:none;display:flex;align-items:center;gap:7px;border:0;border-bottom:2px solid transparent;background:none;color:var(--mute);font:500 14px Inter,sans-serif;padding:8px 10px;cursor:pointer}
+.fams button i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.fams button.on{color:var(--ink);border-bottom-color:var(--accent)}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.stat b{display:block;font:600 30px Fraunces,serif;color:var(--accent)}
+.stat span{color:var(--mute);font-size:14px}
+.saved{color:var(--accent);font-size:14px;margin-left:10px;opacity:0;transition:opacity .3s}
+.saved.show{opacity:1}
+.stage{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stage span{padding:6px 14px;border-radius:99px;border:1px solid var(--line);color:var(--mute);font-size:14px}
+.stage span.on{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.empty{color:var(--mute);font-style:italic}
+.art{display:block;width:100%;max-width:540px;height:auto;margin:10px auto 18px;border-radius:28px;overflow:hidden}
+.leaf,.canopy{transform-box:fill-box;animation:drift 8s ease-in-out infinite}
+.canopy{transform-origin:50% 100%;animation:sway 9s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(12px,-14px) rotate(28deg)}}
+@keyframes sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+@media (prefers-reduced-motion:reduce){.leaf,.canopy{animation:none}}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:6px}
+.how .card{text-align:center;margin:0}
+.how svg{width:44px;height:44px;margin-bottom:8px}
+.how h3{font-size:18px}
+.how p{margin:0;color:var(--mute);font-size:14px}
+.ph{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.ph .ic{flex:none;width:64px;height:64px;border-radius:20px;background:color-mix(in srgb,var(--accent) 16%,transparent);display:grid;place-items:center}
+.ph .ic svg{width:36px;height:36px}
+.ph h2{margin:0 0 2px}
+.ph .sub{margin:0}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main>
+
+<section id="home">
+ <div class="hero">
+  <svg class="art" viewBox="0 0 600 330" role="img" aria-label="A tree with deep roots and a full canopy">
+  <circle cx="480" cy="72" r="54" fill="var(--accent2)" opacity=".14"/>
+  <circle cx="480" cy="72" r="34" fill="var(--accent2)" opacity="0.4"/>
+  <path d="M0 215 Q150 165 300 212 T600 196 V240 H0Z" fill="var(--accent)" opacity=".18"/>
+  <path d="M0 235 Q200 205 400 232 T600 224 V250 H0Z" fill="var(--accent)" opacity=".3"/>
+  <rect x="0" y="242" width="600" height="88" fill="var(--line)" opacity=".6"/>
+  <g stroke="var(--accent2)" fill="none" stroke-linecap="round" stroke-width="5">
+   <path d="M300 244 C300 276 290 296 270 320"/><path d="M304 244 C306 272 326 292 352 314"/>
+   <path d="M296 254 C270 262 236 268 204 290"/><path d="M306 256 C332 262 372 262 402 284"/>
+  </g>
+  <g stroke="var(--accent2)" fill="none" stroke-linecap="round" stroke-width="2.5" opacity=".7">
+   <path d="M236 268 C226 262 216 262 206 266"/><path d="M372 262 C382 270 392 270 400 266"/><path d="M290 296 C280 298 272 296 264 292"/><path d="M326 292 C336 290 344 292 350 298"/>
+  </g>
+  <path d="M286 246 C292 204 294 172 292 132 L312 132 C310 172 312 204 316 246Z" fill="var(--accent2)"/>
+  <g class="canopy">
+   <g stroke="var(--accent2)" fill="none" stroke-linecap="round" stroke-width="7">
+    <path d="M300 165 Q262 145 236 108"/><path d="M302 152 Q346 132 372 98"/><path d="M302 132 Q302 104 298 76"/>
+   </g>
+   <g fill="var(--accent)">
+    <circle cx="236" cy="104" r="40" opacity=".85"/><circle cx="372" cy="96" r="42" opacity=".8"/>
+    <circle cx="300" cy="70" r="48" opacity=".9"/><circle cx="262" cy="72" r="32" opacity=".7"/>
+    <circle cx="340" cy="62" r="32" opacity=".7"/><circle cx="204" cy="130" r="26" opacity=".6"/>
+    <circle cx="404" cy="128" r="28" opacity=".6"/><circle cx="300" cy="112" r="38" opacity=".75"/>
+   </g>
+  </g>
+  <g fill="var(--accent)">
+   <ellipse class="leaf" cx="140" cy="120" rx="9" ry="4.5" transform="rotate(-30 140 120)" style="animation-delay:-1s"/>
+   <ellipse class="leaf" cx="460" cy="170" rx="9" ry="4.5" transform="rotate(25 460 170)" style="animation-delay:-3s;animation-duration:10s"/>
+   <ellipse class="leaf" cx="110" cy="190" rx="8" ry="4" transform="rotate(40 110 190)" style="animation-delay:-5s"/>
+   <ellipse class="leaf" cx="515" cy="135" rx="7" ry="3.5" transform="rotate(-20 515 135)" style="animation-delay:-2s;animation-duration:11s"/>
+  </g>
+ </svg>
+  <small>BEYOND THE BRANCHES</small>
+  <h1>Don’t just track your emotions.<br>Understand where they come from.</h1>
+  <p>Check in, reflect and grow one step at a time.</p>
+  <button class="btn" onclick="go('checkin')">Start today’s check-in</button>
+ </div>
+ <div class="stats" id="homeStats"></div>
+ <h2 style="text-align:center;margin:34px 0 16px">How it works</h2>
+ <div class="how">
+  <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M15 25l7 7 12-14"/></svg><h3>Check in</h3><p>Name how you feel and how strongly, in under a minute.</p></div>
+  <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="var(--accent2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6v16M24 22c0 8-8 10-12 20M24 22c0 8 8 10 12 20M24 28c-6 2-10 6-14 8M24 28c6 2 10 6 14 8"/></svg><h3>Find the roots</h3><p>Look beneath the feeling to see what it needs.</p></div>
+  <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42V22"/><path d="M24 28C12 28 8 20 8 10c12 0 16 6 16 18zM24 22c0-8 6-12 16-12 0 10-4 16-16 12"/></svg><h3>Grow</h3><p>Watch your tree grow with every reflection.</p></div>
+ </div>
+</section>
+
+<section id="checkin">
+ <div class="ph"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="var(--accent2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="9"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4.2 4.2M33.3 33.3l4.2 4.2M10.5 37.5l4.2-4.2M33.3 14.7l4.2-4.2"/></svg></div><div><h2>Daily Check-In</h2><p class="sub">How are you feeling today?</p></div></div>
+ <div class="card">
+  <label>Date</label><input type="date" id="ciDate">
+  <label>Emotion <span id="ciPicked" style="color:var(--accent2);font-weight:600"></span></label><div class="fams" id="ciFam"></div><div class="chips" id="ciEmo"></div>
+  <label>Intensity: <span id="ciIntVal">5</span> / 10</label><input type="range" id="ciInt" min="1" max="10" value="5">
+  <label>Root cause</label><input id="ciCause" placeholder="What’s behind it?">
+  <label>Reflection</label><textarea id="ciRef" placeholder="A few words are enough…"></textarea>
+  <button class="btn" onclick="saveCheckin()">Save check-in</button><span class="saved" id="ciSaved">Saved ✓</span>
+ </div>
+ <div class="card tbl" id="ciLog"></div>
+</section>
+
+<section id="roots">
+ <div class="ph"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="var(--accent2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6v16M24 22c0 8-8 10-12 20M24 22c0 8 8 10 12 20M24 28c-6 2-10 6-14 8M24 28c6 2 10 6 14 8"/></svg></div><div><h2>Root Explorer</h2><p class="sub">Let’s look beneath the feeling.</p></div></div>
+ <div class="card">
+  <label>Emotion</label><input id="rxEmo" placeholder="e.g. anxious">
+  <label>What might be beneath this feeling?</label><textarea id="rxBeneath"></textarea>
+  <label>What does this feeling need right now?</label><textarea id="rxNeed"></textarea>
+  <button class="btn" onclick="saveRoots()">Save exploration</button><span class="saved" id="rxSaved">Saved ✓</span>
+ </div>
+ <div id="rxLog"></div>
+</section>
+
+<section id="reflect">
+ <div class="ph"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="4"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="19" opacity=".6"/></svg></div><div><h2>Reflection</h2><p class="sub">Take a moment to write what is in your mind.</p></div></div>
+ <div class="card">
+  <label>What is this feeling trying to tell me?</label><textarea id="rf1"></textarea>
+  <label>What do I need the most right now?</label><textarea id="rf2"></textarea>
+  <label>What is within my control today?</label><textarea id="rf3"></textarea>
+  <label>Add anything else you want?</label><textarea id="rf4"></textarea>
+  <button class="btn" onclick="saveReflect()">Save reflection</button><span class="saved" id="rfSaved">Saved ✓</span>
+ </div>
+ <div id="rfLog"></div>
+</section>
+
+<section id="letters">
+ <div class="ph"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="var(--accent2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="4"/><path d="M7 14l17 13 17-13"/></svg></div><div><h2>Letters to Yourself</h2><p class="sub">Write what your heart needs to say.</p></div></div>
+ <div class="chips" id="ltTabs" style="margin-bottom:14px"></div>
+ <div class="card">
+  <h3 id="ltTitle"></h3><p class="sub" id="ltPrompt" style="margin-bottom:0"></p>
+  <textarea id="ltText" style="min-height:220px;margin-top:12px" placeholder="Dear me…"></textarea>
+  <button class="btn" onclick="saveLetter()">Save letter</button><span class="saved" id="ltSaved">Saved ✓</span>
+ </div>
+</section>
+
+<section id="tree">
+ <h2>Growth Tree</h2><p class="sub">Watch your roots and branches grow over time.</p>
+ <div class="card" style="text-align:center">
+  <svg id="treeSvg" viewBox="0 0 300 300" width="100%" style="max-width:360px" role="img" aria-label="Your growth tree"></svg>
+  <div><b style="font:600 30px Fraunces,serif;color:var(--accent)" id="gLevel">0</b><br><span class="sub">Growth level</span></div>
+  <div class="stage" style="justify-content:center" id="gStages"></div>
+  <p class="sub" style="margin:18px 0 0">Every reflection adds strength to your roots and branches.</p>
+ </div>
+</section>
+
+<section id="insights">
+ <div class="ph"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40V26M20 40V16M32 40V22M44 40H4"/><path d="M8 18l12-8 12 6 10-9" stroke="var(--accent2)"/></svg></div><div><h2>Insights</h2><p class="sub">Your patterns, at a glance.</p></div></div>
+ <div class="stats" id="inStats"></div>
+ <div class="card" style="margin-top:16px"><h3>Emotions over time</h3><div id="inBars"></div></div>
+ <p class="sub">Patterns help you notice what your mind keeps returning to.</p>
+ <button class="btn ghost" onclick="resetAll()">Clear all my data</button>
+</section>
+
+</main>
+<script>
+const FAMS=[['Joyful','#e0b341',['Happy','Joyful','Excited','Proud','Grateful','Hopeful','Inspired','Playful']],['Calm','#5aa6a0',['Calm','Peaceful','Content','Relieved','Loved','Confident','Curious','Nostalgic']],['Low','#6b86b8',['Sad','Lonely','Hurt','Grieving','Hopeless','Empty','Disappointed']],['Anxious','#a07cc0',['Anxious','Nervous','Overwhelmed','Stressed','Insecure','Confused','Restless']],['Angry','#d0674f',['Angry','Frustrated','Irritated','Resentful','Jealous']],['Self-conscious','#c98b4b',['Embarrassed','Guilty','Ashamed']],['Flat','#8a9488',['Numb','Bored','Tired','Surprised']]];
+const TABS=[['home','Home'],['checkin','Daily Check-In'],['roots','Root Explorer'],['reflect','Reflection'],['letters','Letters'],['tree','Growth Tree'],['insights','Insights']];
+const LETTERS={future:['Letter to Future Self','Where do I want to be? What do I hope for?'],younger:['Letter to Younger Self','What would I tell my younger self today?'],unsent:['Unsent Letter','What do I need to say, but not send?']};
+let S={checkins:[],roots:[],reflections:[],letters:{}};
+try{const r=localStorage.getItem('btb');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem('btb',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+function flash(id){const e=$(id);e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800)}
+
+// nav
+$('nav').innerHTML=TABS.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');
+$('nav').onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};
+function go(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+  render();window.scrollTo(0,0);setTimeout(()=>window.scrollTo(0,0),0);
+}
+
+// check-in
+let emo='',fam=0;
+function drawEmo(){
+  $('ciFam').innerHTML=FAMS.map((f,i)=>`<button data-f="${i}" class="${i===fam?'on':''}"><i style="background:${f[1]}"></i>${f[0]}</button>`).join('');
+  $('ciEmo').innerHTML=FAMS[fam][2].map(e=>`<button data-e="${e}" class="${e===emo?'on':''}">${e}</button>`).join('');
+  $('ciPicked').textContent=emo?'· '+emo:'';
+}
+$('ciFam').onclick=e=>{const b=e.target.closest('button');if(b){fam=+b.dataset.f;drawEmo()}};
+$('ciEmo').onclick=e=>{if(e.target.dataset.e){emo=e.target.dataset.e;drawEmo()}};
+drawEmo();
+$('ciInt').oninput=e=>$('ciIntVal').textContent=e.target.value;
+$('ciDate').value=today();
+function saveCheckin(){
+  if(!emo){alert('Pick an emotion first.');return}
+  S.checkins.push({date:$('ciDate').value||today(),emotion:emo,intensity:+$('ciInt').value,cause:$('ciCause').value,reflection:$('ciRef').value});
+  save();$('ciCause').value='';$('ciRef').value='';emo='';drawEmo();flash('ciSaved');render();
+}
+function saveRoots(){
+  if(!$('rxEmo').value.trim())return;
+  S.roots.push({date:today(),emotion:$('rxEmo').value,beneath:$('rxBeneath').value,need:$('rxNeed').value});
+  save();['rxEmo','rxBeneath','rxNeed'].forEach(i=>$(i).value='');flash('rxSaved');render();
+}
+function saveReflect(){
+  const a=[1,2,3,4].map(i=>$('rf'+i).value);if(!a.some(x=>x.trim()))return;
+  S.reflections.push({date:today(),a});save();[1,2,3,4].forEach(i=>$('rf'+i).value='');flash('rfSaved');render();
+}
+
+// letters
+let lt='future';
+$('ltTabs').innerHTML=Object.entries(LETTERS).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');
+$('ltTabs').onclick=e=>{if(e.target.dataset.k){lt=e.target.dataset.k;render()}};
+function saveLetter(){S.letters[lt]=$('ltText').value;save();flash('ltSaved')}
+
+// stats
+function stats(){
+  const c=S.checkins,n=c.length;
+  const mode=arr=>{const m={};arr.forEach(x=>m[x]=(m[x]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])[0]?.[0]??'—'};
+  const ym=today().slice(0,7);
+  return{n,emo:mode(c.map(x=>x.emotion)),int:mode(c.map(x=>x.intensity)),month:c.filter(x=>x.date.startsWith(ym)).length,counts:c.reduce((m,x)=>(m[x.emotion]=(m[x.emotion]||0)+1,m),{})};
+}
+const stat=(v,l)=>`<div class="card stat"><b>${esc(v)}</b><span>${l}</span></div>`;
+
+function render(){
+  const st=stats();
+  $('homeStats').innerHTML=stat(st.n,'check-ins so far')+stat(st.emo,'most frequent emotion')+stat(st.month,'check-ins this month');
+
+  $('ciLog').innerHTML=st.n?`<table><tr><th>Date</th><th>Emotion</th><th>Intensity</th><th>Root cause</th><th>Reflection</th></tr>${[...S.checkins].reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.emotion)}</td><td>${x.intensity}</td><td>${esc(x.cause)}</td><td>${esc(x.reflection)}</td></tr>`).join('')}</table>`:'<p class="empty">Your check-ins will appear here.</p>';
+
+  $('rxLog').innerHTML=S.roots.slice().reverse().map(r=>`<div class="card"><h3>${esc(r.emotion)} <small style="color:var(--mute);font:14px Inter">${r.date}</small></h3><p><b>Beneath:</b> ${esc(r.beneath)}</p><p style="margin:0"><b>Needs:</b> ${esc(r.need)}</p></div>`).join('');
+
+  const Q=['What is this feeling trying to tell me?','What do I need the most right now?','What is within my control today?','Anything else'];
+  $('rfLog').innerHTML=S.reflections.slice().reverse().map(r=>`<div class="card"><small style="color:var(--mute)">${r.date}</small>${r.a.map((t,i)=>t.trim()?`<p style="margin:.5em 0 0"><b>${Q[i]}</b><br>${esc(t)}</p>`:'').join('')}</div>`).join('');
+
+  [...$('ltTabs').children].forEach(b=>b.classList.toggle('on',b.dataset.k===lt));
+  $('ltTitle').textContent=LETTERS[lt][0];$('ltPrompt').textContent=LETTERS[lt][1];$('ltText').value=S.letters[lt]||'';
+
+  // tree
+  const L=st.n;$('gLevel').textContent=L;
+  const stage=L<3?0:L<6?1:L<11?2:3;
+  $('gStages').innerHTML=['Roots growing','Trunk strengthening','Branches expanding','Leaves appearing'].map((t,i)=>`<span class="${i===stage?'on':''}">${t}</span>`).join('');
+  const g='var(--accent)',br='var(--accent2)';
+  let svg=`<line x1="20" y1="200" x2="280" y2="200" stroke="var(--line)" stroke-width="2"/>`;
+  svg+=`<g stroke="${br}" stroke-width="3" stroke-linecap="round" fill="none"><path d="M150 200 Q140 230 110 250"/><path d="M150 200 Q160 235 190 255"/><path d="M150 200 V245"/>${L>=1?'<path d="M135 225 Q115 235 90 232"/><path d="M165 225 Q185 235 210 230"/>':''}</g>`;
+  if(stage>=1)svg+=`<path d="M150 200 V${stage>=2?110:150}" stroke="${br}" stroke-width="${stage>=2?12:9}" stroke-linecap="round"/>`;
+  if(stage>=2)svg+=`<g stroke="${br}" stroke-width="5" stroke-linecap="round" fill="none"><path d="M150 150 Q120 140 95 105"/><path d="M150 135 Q185 125 208 90"/><path d="M150 115 Q140 90 135 65"/><path d="M150 115 Q170 90 165 60"/></g>`;
+  if(stage>=3){[[95,105],[208,90],[135,65],[165,60],[120,95],[185,100],[150,50],[80,125],[220,115],[110,75],[190,70]].forEach(([x,y],i)=>svg+=`<circle cx="${x}" cy="${y}" r="${14+(i%3)*3}" fill="${g}" opacity="${.55+(i%3)*.15}"/>`)}
+  else if(stage===2)svg+=[[95,105],[208,90],[135,65],[165,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="${g}"/>`).join('');
+  if(stage===0)svg+=`<circle cx="150" cy="190" r="5" fill="${g}"/>`;
+  $('treeSvg').innerHTML=svg;
+
+  // insights
+  $('inStats').innerHTML=stat(st.emo,'most frequent emotion')+stat(st.int,'most common intensity')+stat(st.month,'check-ins this month');
+  const mx=Math.max(1,...Object.values(st.counts));
+  $('inBars').innerHTML=Object.keys(st.counts).length?Object.entries(st.counts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><span style="width:100px;font-size:14px">${esc(k)}</span><div style="flex:1;background:var(--bg);border-radius:99px;height:12px"><div style="width:${v/mx*100}%;background:var(--accent);height:100%;border-radius:99px"></div></div><span style="font-size:14px;color:var(--mute)">${v}</span></div>`).join(''):'<p class="empty">Add a few check-ins to see your patterns.</p>';
+}
+function resetAll(){if(confirm('Delete all your saved entries?')){S={checkins:[],roots:[],reflections:[],letters:{}};save();render()}}
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)||'home'));
+go(TABS.some(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):'home');
+</script>
+</body>
+</html>
